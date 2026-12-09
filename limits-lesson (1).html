@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>از مشاهده‌ی حد تا محاسبه‌ی آن | ریاضی دوازدهم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--bg1:#fdf6ec;--bg2:#e6f2ef;--bg3:#e7eaf8;--card:rgba(255,255,255,.76);--line:rgba(31,42,68,.13);--ink:#1f2a44;--mute:#5d6a85;--grid:rgba(31,42,68,.09);--curve:#23406e;--gold:#c8963e;--asym:#8a93a8;--pr:#b3263e;--bl:#2f6fe4;--gr:#1f9d6a;--or:#ee7d22;--bgc:#ffffff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#141a2b;--bg2:#10272b;--bg3:#1d1a33;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.15);--ink:#eef0f7;--mute:#a4aec6;--grid:rgba(255,255,255,.08);--curve:#9fc2ff;--gold:#e3b866;--asym:#8c97b0;--pr:#ff6b86;--bl:#6ea2ff;--gr:#43d6a0;--or:#ffa14d;--bgc:#1b2238}}
+:root[data-theme="dark"]{--bg1:#141a2b;--bg2:#10272b;--bg3:#1d1a33;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.15);--ink:#eef0f7;--mute:#a4aec6;--grid:rgba(255,255,255,.08);--curve:#9fc2ff;--gold:#e3b866;--asym:#8c97b0;--pr:#ff6b86;--bl:#6ea2ff;--gr:#43d6a0;--or:#ffa14d;--bgc:#1b2238}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:var(--vh,100vh);background:radial-gradient(circle at 12% 8%,rgba(200,150,62,.16),transparent 38%),radial-gradient(circle at 90% 30%,rgba(47,111,228,.12),transparent 40%),linear-gradient(135deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;background-color:var(--bg1);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;padding:28px 14px 40px}
+header{text-align:center;max-width:760px;margin:0 auto 22px}
+h1{font-size:clamp(26px,5vw,38px);margin:0 0 6px;font-weight:800}
+h1::after{content:"";display:block;width:90px;height:4px;border-radius:4px;margin:10px auto 0;background:linear-gradient(90deg,var(--gold),var(--bl))}
+header p{margin:10px 0 0;color:var(--mute);line-height:1.9;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;direction:ltr}
+.chip i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.pr{--c:var(--pr)}.bl{--c:var(--bl)}.gr{--c:var(--gr)}.or{--c:var(--or)}
+.card{max-width:760px;margin:0 auto 26px;padding:18px 18px 20px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 50px rgba(31,42,68,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+h2{margin:0;font-size:19px;font-weight:800}
+h2 span{direction:ltr;unicode-bidi:isolate}
+.play{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1.5px solid var(--gold);border-radius:999px;padding:6px 18px;cursor:pointer}
+.play:hover{background:var(--gold);color:#fff}
+.plot{width:100%;height:auto;display:block;direction:ltr}
+.gl{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--mute);stroke-width:1.6}
+.axh{fill:var(--mute)}
+.as{stroke:var(--asym);stroke-width:1.6;stroke-dasharray:7 6}
+.cv{fill:none;stroke:var(--curve);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.tk{font-size:11px;fill:var(--mute);font-family:inherit}
+.ax2{font-size:13px;fill:var(--mute);font-style:italic;font-family:serif}
+.trail{fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.dot{stroke:var(--bgc);stroke-width:2.5;opacity:0}
+.mk{fill:var(--curve);stroke:var(--curve);stroke-width:2}
+.mk.open{fill:var(--bgc)}
+.end{opacity:0;transition:opacity .6s}
+.end.show{opacity:1}
+.ring{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.cap{min-height:56px;margin-top:6px;text-align:center;line-height:1.9;font-size:15px}.cap b{display:block;font-weight:800}
+.guide{fill:none;stroke-width:1.8;stroke-dasharray:5 5;opacity:0}.ymk{stroke:var(--bgc);stroke-width:2;opacity:0}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.row{font:inherit;color:inherit;direction:ltr;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:15px;border:1.5px solid var(--line);border-left:6px solid var(--c);background:var(--bgc);background:color-mix(in srgb,var(--bgc) 72%,transparent);cursor:pointer;transition:box-shadow .3s,transform .3s}
+.row.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 38%,transparent);transform:scale(1.02)}
+.lim{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
+.lim b{font-weight:600;font-size:18px}
+.lim small{font-size:12px;color:var(--mute)}
+.eq{font-size:17px}
+.val{margin-left:auto;font-weight:800;font-size:21px;color:var(--c);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.row.done .val{opacity:1;transform:none}
+footer{max-width:760px;margin:0 auto;text-align:center;color:var(--mute);font-size:13px;line-height:1.9}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+
+/* ---- presentation mode ---- */
+body{padding:8px 16px 78px}
+header{margin:0 auto 6px}
+header h1,header p,footer{display:none}
+.legend{margin-top:0}
+.card{display:none;max-width:1180px;padding:14px 24px 18px}
+.card.cur{display:block}
+.plot{max-height:56vh}
+h2{font-size:clamp(20px,2.4vw,28px)}
+.cap{font-size:clamp(17px,2.4vw,28px);min-height:3.8em}
+.row{padding:12px 16px}
+.lim b{font-size:clamp(18px,2vw,26px)}
+.lim small{font-size:clamp(12px,1.3vw,16px)}
+.eq{font-size:clamp(17px,2vw,24px)}
+.val{font-size:clamp(22px,2.6vw,34px)}
+.nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5;transition:opacity .3s;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
+.nav button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 13px;cursor:pointer}
+.nav button:hover{background:var(--gold);color:#fff}
+#pg{font-size:13px;color:var(--mute);min-width:58px;text-align:center}
+body.rec .nav,body.rec .play{opacity:0;pointer-events:none}
+#home{max-width:760px;margin:0 auto;min-height:calc(var(--vh,100vh) - 40px);display:flex;flex-direction:column;justify-content:center;text-align:center}
+#home h1{font-size:clamp(30px,6vw,52px);margin:0;font-weight:800}
+#home h1::after{content:"";display:block;width:110px;height:4px;border-radius:4px;margin:12px auto 0;background:linear-gradient(90deg,var(--gold),var(--bl))}
+#home p{color:var(--mute);margin:12px 0 26px;font-size:17px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.big{font:inherit;color:var(--ink);cursor:pointer;padding:36px 20px;border-radius:28px;border:1.5px solid var(--gold);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(31,42,68,.12);display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s}
+.big:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(31,42,68,.2)}
+.big b{font-size:30px;font-weight:800}
+.big span{color:var(--mute);font-size:15px}
+body.home header,body.home .card,body.home .nav{display:none}
+body:not(.home) #home{display:none}
+.nav{border-radius:22px}
+@media (max-width:640px){
+  .nav{gap:6px;padding:6px 8px}
+  .nav button{font-size:13px;padding:5px 10px}
+  #pg{min-width:48px}
+  body{padding-bottom:96px}
+}
+#fs,#rc{display:none}
+
+/* fixed graph, scrolling limit rows */
+.card.cur{display:flex;flex-direction:column;height:calc(var(--vh,100vh) - 150px);height:calc(var(--vh,100vh) - 150px);min-height:400px}
+.card.cur .top,.card.cur .cap{flex:none}
+.card.cur .plot{flex:0 1 auto;min-height:0;max-height:46vh}
+.card.cur .rows{flex:1 1 auto;min-height:110px;overflow-y:auto;-webkit-overflow-scrolling:touch;align-content:start;padding:4px 2px}
+
+/* layout v3: bar no longer overlaps rows, graph larger */
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:var(--vh,100vh);height:var(--vh,100vh);overflow-x:hidden;overflow-y:auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+body.home{display:block;height:auto;min-height:var(--vh,100vh);min-height:var(--vh,100vh);overflow:auto;padding:16px}
+header{flex:none;margin:0 auto 4px}
+.legend{gap:5px}
+.chip{font-size:11px;padding:3px 9px}
+#app{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.card{width:100%;margin:0 auto;padding:10px 14px 12px}
+.card.cur{flex:1 1 auto;min-height:0;height:auto}
+.card.cur .plot{flex:0 1 auto;min-height:0;max-height:none}
+.card.cur .rows{flex:0 1 auto;max-height:30vh;min-height:96px;overflow-y:auto}
+.nav{position:static;transform:none;flex:none;margin:6px auto 0}
+@media (max-width:700px){
+  .card{padding:6px 8px 8px;border-radius:20px}
+  h2{font-size:17px}
+  .play{padding:4px 12px;font-size:13px}
+  .cap{font-size:14.5px;min-height:3.3em;line-height:1.7}
+  .row{padding:7px 11px;gap:8px}
+  .lim b{font-size:16px}.eq{font-size:15px}.val{font-size:19px}
+}
+
+/* v4: bigger graph on phones (portrait + landscape) */
+@media (max-width:700px) and (orientation:portrait){
+  header{display:none}
+  body{padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+  .card{padding:4px 4px 6px;border-radius:16px}
+  .card.cur .top{padding:0 6px}
+  .tk{font-size:15px}.ax2{font-size:19px}
+  .cv{stroke-width:4}.trail{stroke-width:7}.dot{r:10px}.gl{stroke-width:1.2}
+}
+@media (orientation:landscape) and (max-height:520px){
+  header{display:none}
+  body{padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
+  .card{padding:4px 10px 6px}
+  .card.cur{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:12px}
+  .card.cur .top{grid-column:1/3}
+  .card.cur .plot{grid-column:1;grid-row:2/4;align-self:center}
+  .card.cur .cap{grid-column:2;grid-row:2;min-height:0;font-size:15px}
+  .card.cur .rows{grid-column:2;grid-row:3;max-height:none;min-height:0;grid-template-columns:1fr;overflow-y:auto}
+  .nav{margin-top:4px}.nav button{padding:3px 10px;font-size:12px}
+  h2{font-size:16px}
+}
+
+/* v5 portrait phone: graph takes the page, limits become a compact scrolling strip */
+@media (max-width:700px) and (orientation:portrait){
+  .card.cur .rows{display:flex;flex-direction:row;gap:7px;max-height:none;min-height:0;overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;margin-top:2px}
+  .card.cur .row{flex:0 0 auto;padding:5px 10px;gap:7px;border-left-width:5px}
+  .lim b{font-size:15px}.lim small{font-size:11px}.eq{font-size:14px}.val{font-size:17px;margin-left:6px}
+  .cap{min-height:2.9em;font-size:14px;line-height:1.55}
+}
+.sigwrap{margin:22px auto 8px;width:100%;max-width:300px}
+.sigframe{display:block;width:100%;height:205px;border:0;background:transparent}
+.row .eq{white-space:nowrap}
+.menu{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.big{padding:24px 12px}.big b{font-size:26px}.big span{font-size:13.5px}
+.tcard.cur{display:flex!important;flex-direction:column}
+.tb{display:flex;gap:8px}
+.tbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 12px}
+.q{direction:ltr;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:12px;border-radius:18px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent);font-size:clamp(20px,5vw,30px);margin-bottom:6px}
+.lm{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
+.lm b{font-weight:600}.lm small{font-size:.55em;color:var(--mute)}
+.stp{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s;margin:10px 0;padding:10px 14px;border-radius:16px;border:1px solid var(--line);border-right:6px solid var(--c);background:color-mix(in srgb,var(--bgc) 72%,transparent)}
+.stp.show{opacity:1;transform:none}
+.stp .m{direction:ltr;text-align:center;font-size:clamp(18px,4.6vw,26px);line-height:2}
+.stp .why{margin-top:4px;font-size:clamp(14px,3.6vw,18px);color:var(--mute);line-height:1.9}
+.stp.ans{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bgc))}
+.ans .av{direction:ltr;text-align:center;font-weight:800;font-size:clamp(26px,7vw,40px);color:var(--c)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.3;font-size:.92em}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 5px 2px}
+.fr>span:last-child{padding:2px 5px 0}
+.tcard sup{font-size:.6em}
+.z{font-size:1.45em;line-height:0;font-weight:800;display:inline-block}
+@media (max-width:700px) and (orientation:portrait){.menu{grid-template-columns:1fr 1fr}.big{padding:18px 8px}.big b{font-size:21px}.big span{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>از مشاهده‌ی حد تا محاسبه‌ی آن</h1>
+  <p>ریاضی دوازدهم. نقطه‌ی متحرک روی منحنی حرکت می‌کنه و نشون می‌ده x به کجا نزدیک می‌شه و y چه رفتاری پیدا می‌کنه. فلش‌ها جهت حرکت رو نشون می‌دن.</p>
+  <div class="legend">
+    <span class="chip pr"><i></i>x → a⁺ (از راست)</span>
+    <span class="chip bl"><i></i>x → a⁻ (از چپ)</span>
+    <span class="chip gr"><i></i>x → +∞</span>
+    <span class="chip or"><i></i>x → −∞</span>
+  </div>
+</header>
+<section id="home">
+  <h1>از مشاهده‌ی حد تا محاسبه‌ی آن</h1>
+  <p>ریاضی دوازدهم · مثال و حل تمرین صفحه ۶۳ و ۶۴</p>
+  <div class="menu">
+    <button class="big" data-p="ex"><b>مثال</b><span>مثال‌های درس (۳ نمودار)</span></button>
+    <button class="big" data-p="e1"><b>تمرین ۱</b><span>رسم نمودار و حد (۲ نمودار)</span></button>
+    <button class="big" data-p="e2"><b>تمرین ۲</b><span>از مشاهده‌ی حد تا محاسبه‌ی آن (۳ نمودار)</span></button>
+    <button class="big" data-p="e3"><b>تمرین ۳</b><span>شش حد از یک نمودار</span></button>
+    <button class="big" data-p="e4"><b>تمرین ۴</b><span>محاسبه‌ی حد با راه‌حل (۱۰ سوال)</span></button>
+    <button class="big" data-p="e5"><b>تمرین ۵</b><span>معنای حد و رسم نمودار</span></button>
+  </div>
+<div class="sigwrap"><iframe class="sigframe" title="امضا" scrolling="no" srcdoc="<!DOCTYPE html>
+<html lang=&quot;fa&quot; dir=&quot;rtl&quot;>
+<head>
+<meta charset=&quot;utf-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;>
+<title>امضای افسانه مداح</title>
+<link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap&quot;>
+<style>
+:root{--bg:#fbf7ef;--ink:#1f2a44;--accent:#b8862b;--gold1:#e3b955;--gold2:#8f6417;--plate1:#fffdf6;--plate2:#f0e0bb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=&quot;light&quot;]){--bg:#12151f;--ink:#f3ead6;--accent:#e0b04f;--gold1:#f2d27a;--gold2:#b8862b;--plate1:#232a42;--plate2:#0a0d16}}
+:root[data-theme=&quot;dark&quot;]{--bg:#12151f;--ink:#f3ead6;--accent:#e0b04f;--gold1:#f2d27a;--gold2:#b8862b;--plate1:#232a42;--plate2:#0a0d16}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-family:&quot;Noto Nastaliq Urdu&quot;,Tahoma,serif}
+svg{width:min(98vw,1000px);height:auto;overflow:visible;filter:drop-shadow(0 8px 16px rgba(120,85,20,.3))}
+
+
+
+.ring{fill:none;stroke:url(#gold);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ring1{stroke-width:5}.ring2{stroke-width:1.5}
+.name{font-family:&quot;Noto Nastaliq Urdu&quot;,Tahoma,serif;font-size:86px;fill:var(--ink);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.b{opacity:0}
+.go .ring1{animation:draw 2.4s ease-in-out forwards}
+.go .ring2{animation:draw 2.4s ease-in-out .3s forwards}
+
+.go .b{animation:show .8s ease forwards}
+.go .b1{animation-delay:3.2s}.go .b2{animation-delay:3.5s}.go .b3{animation-delay:3.8s}.go .b4{animation-delay:4.1s}.go .b5{animation-delay:4.4s}.go .b6{animation-delay:4.6s}.go .b7{animation-delay:4.9s}.go .b8{animation-delay:5.6s}.go .b9{animation-delay:2.2s}.go .b10{animation-delay:5.2s}.go .b11{animation-delay:5.4s}
+.vine{stroke-width:2.2}.go .vine{animation:draw 1.6s ease-in-out 4.4s forwards}
+.cn{font-family:&quot;Noto Nastaliq Urdu&quot;,Tahoma,serif;font-size:86px}
+.b7 use{transform-box:fill-box;transform-origin:center}
+.go .b7 use{animation:flower 2.6s ease-in-out infinite}
+@keyframes flower{0%,100%{opacity:1;transform:scale(1) rotate(0deg)}40%{opacity:.4;transform:scale(1.45) rotate(22deg)}}
+.go .b7>g:nth-child(1) use{animation-delay:5.8s}.go .b7>g:nth-child(2) use{animation-delay:5.95s}.go .b7>g:nth-child(3) use{animation-delay:6.1s}.go .b7>g:nth-child(4) use{animation-delay:6.25s}.go .b7>g:nth-child(5) use{animation-delay:6.4s}.go .b7>g:nth-child(6) use{animation-delay:6.55s}.go .b7>g:nth-child(7) use{animation-delay:6.7s}.go .b7>g:nth-child(8) use{animation-delay:6.85s}.go .b7>g:nth-child(9) use{animation-delay:7s}.go .b7>g:nth-child(10) use{animation-delay:7.15s}.go .b7>g:nth-child(11) use{animation-delay:7.3s}.go .b7>g:nth-child(12) use{animation-delay:7.45s}.go .b7>g:nth-child(13) use{animation-delay:7.6s}.go .b7>g:nth-child(14) use{animation-delay:7.75s}.go .b7>g:nth-child(15) use{animation-delay:7.9s}.go .b7>g:nth-child(16) use{animation-delay:8.05s}.go .b7>g:nth-child(17) use{animation-delay:8.2s}.go .b7>g:nth-child(18) use{animation-delay:8.35s}
+.shimmer{opacity:0}
+.go .shimmer{animation:shine 2.8s ease-in-out 6.4s infinite}
+@keyframes shine{from{opacity:1;transform:translateX(-300px) skewX(-20deg)}to{opacity:1;transform:translateX(700px) skewX(-20deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillin{to{fill-opacity:1;stroke-width:1.6}}
+@keyframes show{to{opacity:1}}
+button{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--accent);border-radius:999px;padding:6px 24px;cursor:pointer}
+button:hover{background:var(--accent);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){.go,.go *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+html,body{background:transparent!important;height:auto!important;min-height:0!important;overflow:hidden}
+body{padding:0!important;gap:6px!important;justify-content:flex-start!important}
+#replay{display:none!important}
+</style>
+</head>
+<body>
+<svg id=&quot;sig&quot; class=&quot;go&quot; viewBox=&quot;0 0 800 500&quot; role=&quot;img&quot; aria-label=&quot;امضای افسانه مداح&quot;>
+  <defs>
+    
+    <radialGradient id=&quot;plate&quot; cx=&quot;.5&quot; cy=&quot;.5&quot; r=&quot;.6&quot;><stop offset=&quot;0&quot; style=&quot;stop-color:var(--plate1)&quot;/><stop offset=&quot;1&quot; style=&quot;stop-color:var(--plate2)&quot;/></radialGradient>
+    <linearGradient id=&quot;gold&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;><stop offset=&quot;0&quot; style=&quot;stop-color:var(--gold1)&quot;/><stop offset=&quot;.5&quot; style=&quot;stop-color:var(--gold2)&quot;/><stop offset=&quot;1&quot; style=&quot;stop-color:var(--gold1)&quot;/></linearGradient>
+    <linearGradient id=&quot;shine&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;0&quot;><stop offset=&quot;0&quot; style=&quot;stop-color:var(--gold1);stop-opacity:0&quot;/><stop offset=&quot;.5&quot; style=&quot;stop-color:#fff6c9;stop-opacity:1&quot;/><stop offset=&quot;1&quot; style=&quot;stop-color:var(--gold1);stop-opacity:0&quot;/></linearGradient>
+    <path id=&quot;po&quot; d=&quot;M50 50 C41 31 43 14 50 5 C57 14 59 31 50 50 Z&quot;/>
+    <path id=&quot;pi&quot; d=&quot;M50 50 C43 40 44 28 50 22 C56 28 57 40 50 50 Z&quot;/>
+    <g id=&quot;lotus&quot;>
+      <g fill=&quot;url(#gold)&quot;>
+        <path d=&quot;M50 8 C60 22 60 40 50 54 C40 40 40 22 50 8 Z&quot;/>
+        <path d=&quot;M44 54 C26 46 18 30 22 14 C36 22 44 38 44 54 Z&quot;/>
+        <path d=&quot;M56 54 C74 46 82 30 78 14 C64 22 56 38 56 54 Z&quot;/>
+        <path d=&quot;M40 56 C16 58 4 46 2 32 C18 34 34 42 40 56 Z&quot;/>
+        <path d=&quot;M60 56 C84 58 96 46 98 32 C82 34 66 42 60 56 Z&quot;/>
+      </g>
+      <path d=&quot;M50 16 C54 28 54 40 50 50&quot; fill=&quot;none&quot; stroke=&quot;var(--bg)&quot; stroke-width=&quot;1.5&quot;/>
+      <path d=&quot;M32 62 H68&quot; fill=&quot;none&quot; stroke=&quot;url(#gold)&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/>
+    </g>
+    <pattern id=&quot;lpat&quot; width=&quot;40&quot; height=&quot;32&quot; patternUnits=&quot;userSpaceOnUse&quot;><use href=&quot;#lotus&quot; transform=&quot;translate(20 16) scale(.28) translate(-50 -33)&quot;/></pattern>
+    <g id=&quot;rosette&quot;>
+      <circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;48.5&quot; fill=&quot;none&quot; stroke=&quot;url(#gold)&quot; stroke-width=&quot;2&quot;/>
+      <g fill=&quot;url(#gold)&quot;>
+        <use href=&quot;#po&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(30 50 50)&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(60 50 50)&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(90 50 50)&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(120 50 50)&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(150 50 50)&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(180 50 50)&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(210 50 50)&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(240 50 50)&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(270 50 50)&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(300 50 50)&quot;/><use href=&quot;#po&quot; transform=&quot;rotate(330 50 50)&quot;/>
+      </g>
+      <g fill=&quot;var(--bg)&quot; stroke=&quot;url(#gold)&quot; stroke-width=&quot;1.5&quot;>
+        <use href=&quot;#pi&quot;/><use href=&quot;#pi&quot; transform=&quot;rotate(45 50 50)&quot;/><use href=&quot;#pi&quot; transform=&quot;rotate(90 50 50)&quot;/><use href=&quot;#pi&quot; transform=&quot;rotate(135 50 50)&quot;/><use href=&quot;#pi&quot; transform=&quot;rotate(180 50 50)&quot;/><use href=&quot;#pi&quot; transform=&quot;rotate(225 50 50)&quot;/><use href=&quot;#pi&quot; transform=&quot;rotate(270 50 50)&quot;/><use href=&quot;#pi&quot; transform=&quot;rotate(315 50 50)&quot;/>
+      </g>
+      <circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;10&quot; fill=&quot;url(#gold)&quot;/>
+      <circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;4.5&quot; fill=&quot;var(--bg)&quot;/>
+    </g>
+  </defs>
+  <ellipse cx=&quot;400&quot; cy=&quot;250&quot; rx=&quot;284&quot; ry=&quot;144&quot; fill=&quot;url(#plate)&quot;/>
+  <ellipse class=&quot;ring ring1&quot; pathLength=&quot;1&quot; cx=&quot;400&quot; cy=&quot;250&quot; rx=&quot;280&quot; ry=&quot;140&quot;/>
+  <ellipse class=&quot;ring ring2&quot; pathLength=&quot;1&quot; cx=&quot;400&quot; cy=&quot;250&quot; rx=&quot;266&quot; ry=&quot;127&quot;/>
+  <g opacity=&quot;.14&quot;><ellipse class=&quot;b b9&quot; cx=&quot;400&quot; cy=&quot;250&quot; rx=&quot;226&quot; ry=&quot;94&quot; fill=&quot;url(#lpat)&quot;/></g>
+  <g transform=&quot;translate(625 112) scale(.9) translate(-50 -50)&quot;><use class=&quot;b b1&quot; href=&quot;#rosette&quot;/></g>
+  <g transform=&quot;translate(625 388) scale(.9) translate(-50 -50)&quot;><use class=&quot;b b2&quot; href=&quot;#rosette&quot;/></g>
+  <g transform=&quot;translate(175 388) scale(.9) translate(-50 -50)&quot;><use class=&quot;b b3&quot; href=&quot;#rosette&quot;/></g>
+  <g transform=&quot;translate(175 112) scale(.9) translate(-50 -50)&quot;><use class=&quot;b b4&quot; href=&quot;#rosette&quot;/></g>
+  <g transform=&quot;translate(730 250) scale(.7) translate(-50 -50)&quot;><use class=&quot;b b5&quot; href=&quot;#rosette&quot;/></g>
+  <g transform=&quot;translate(70 250) scale(.7) translate(-50 -50)&quot;><use class=&quot;b b6&quot; href=&quot;#rosette&quot;/></g>
+  <g class=&quot;b b7&quot;><g transform=&quot;translate(643.0 250.0) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(628.3 285.6) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(586.1 316.8) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(521.5 340.1) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(442.2 352.4) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(357.8 352.4) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(278.5 340.1) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(213.9 316.8) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(171.7 285.6) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(157.0 250.0) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(171.7 214.4) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(213.9 183.2) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(278.5 159.9) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(357.8 147.6) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(442.2 147.6) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(521.5 159.9) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(586.1 183.2) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g><g transform=&quot;translate(628.3 214.4) scale(0.22) translate(-50 -50)&quot;><use href=&quot;#rosette&quot;/></g></g>
+  <path class=&quot;ring vine&quot; pathLength=&quot;1&quot; d=&quot;M400 326 C430 316 450 336 475 326 C490 320 500 328 497 334 C494 340 485 337 487 331&quot;/>
+  <path class=&quot;ring vine&quot; pathLength=&quot;1&quot; d=&quot;M400 326 C370 316 350 336 325 326 C310 320 300 328 303 334 C306 340 315 337 313 331&quot;/>
+  <circle class=&quot;b b8&quot; cx=&quot;400&quot; cy=&quot;326&quot; r=&quot;4&quot; fill=&quot;url(#gold)&quot;/>
+  <g transform=&quot;translate(400 168) scale(.5) translate(-50 -33)&quot;><use class=&quot;b b10&quot; href=&quot;#lotus&quot;/></g>
+  <g transform=&quot;translate(400 351) rotate(180) scale(.5) translate(-50 -33)&quot;><use class=&quot;b b11&quot; href=&quot;#lotus&quot;/></g>
+  
+  
+  
+  
+  
+  
+  
+  
+  <mask id=&quot;wr&quot; maskUnits=&quot;userSpaceOnUse&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;800&quot; height=&quot;500&quot;><rect x=&quot;670&quot; y=&quot;90&quot; width=&quot;0&quot; height=&quot;330&quot; fill=&quot;#fff&quot;><animate attributeName=&quot;x&quot; from=&quot;670&quot; to=&quot;130&quot; dur=&quot;3.2s&quot; begin=&quot;2.9s&quot; fill=&quot;freeze&quot; calcMode=&quot;spline&quot; keyTimes=&quot;0;1&quot; keySplines=&quot;.45 0 .55 1&quot;/><animate attributeName=&quot;width&quot; from=&quot;0&quot; to=&quot;540&quot; dur=&quot;3.2s&quot; begin=&quot;2.9s&quot; fill=&quot;freeze&quot; calcMode=&quot;spline&quot; keyTimes=&quot;0;1&quot; keySplines=&quot;.45 0 .55 1&quot;/></rect></mask>
+  <text class=&quot;name&quot; mask=&quot;url(#wr)&quot; x=&quot;400&quot; y=&quot;262&quot; text-anchor=&quot;middle&quot; direction=&quot;rtl&quot;>افسانه مداح</text>
+  <circle r=&quot;6&quot; cx=&quot;680&quot; cy=&quot;250&quot; fill=&quot;url(#gold)&quot; stroke=&quot;var(--gold2)&quot; stroke-width=&quot;1&quot; opacity=&quot;0&quot;><animate attributeName=&quot;opacity&quot; values=&quot;0;1;1;0&quot; keyTimes=&quot;0;.03;.97;1&quot; dur=&quot;3.7s&quot; begin=&quot;2.4s&quot; fill=&quot;freeze&quot;/><animate attributeName=&quot;cx&quot; from=&quot;680&quot; to=&quot;670&quot; dur=&quot;.5s&quot; begin=&quot;2.4s&quot; fill=&quot;freeze&quot;/><animate attributeName=&quot;cy&quot; from=&quot;250&quot; to=&quot;262&quot; dur=&quot;.5s&quot; begin=&quot;2.4s&quot; fill=&quot;freeze&quot;/><animate attributeName=&quot;cx&quot; from=&quot;670&quot; to=&quot;130&quot; dur=&quot;3.2s&quot; begin=&quot;2.9s&quot; fill=&quot;freeze&quot; calcMode=&quot;spline&quot; keyTimes=&quot;0;1&quot; keySplines=&quot;.45 0 .55 1&quot;/><animate attributeName=&quot;cy&quot; values=&quot;262;250;268;252;266;258;262&quot; dur=&quot;3.2s&quot; begin=&quot;2.9s&quot; fill=&quot;freeze&quot;/></circle>
+  <clipPath id=&quot;nameclip&quot;><text class=&quot;cn&quot; x=&quot;400&quot; y=&quot;262&quot; text-anchor=&quot;middle&quot; direction=&quot;rtl&quot;>افسانه مداح</text></clipPath>
+  <g clip-path=&quot;url(#nameclip)&quot;><rect class=&quot;shimmer&quot; x=&quot;150&quot; y=&quot;130&quot; width=&quot;170&quot; height=&quot;220&quot; fill=&quot;url(#shine)&quot;/></g>
+</svg>
+<button id=&quot;replay&quot; type=&quot;button&quot;>پخش دوباره</button>
+<script>
+var svg=document.getElementById('sig');
+document.getElementById('replay').addEventListener('click',function(){
+  svg.classList.remove('go');void svg.getBoundingClientRect();svg.classList.add('go');if(svg.setCurrentTime){svg.setCurrentTime(0);}
+});
+</script>
+</body>
+</html>
+"></iframe></div>
+</section>
+<main id="app"></main>
+<nav class="nav"><button id="hm">↩ بازگشت</button><button id="pv">‹ قبلی</button><span id="pg"></span><button id="nx">بعدی ›</button><button id="fs">تمام‌صفحه (F)</button><button id="rc">حالت ضبط (H)</button></nav>
+<footer>روی دکمه‌ی «نمایش» بزن تا انیمیشن شروع بشه. روی هر ردیف هم بزنی، فقط همون حد پخش می‌شه.</footer>
+<script>
+const FA='۰۱۲۳۴۵۶۷۸۹',fa=n=>String(n).replace(/\d/g,d=>FA[d]).replace(/-/g,'−'),INF=Infinity;
+const sg=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function herm(P){const n=P.length,m=k=>k<=0?(P[1][1]-P[0][1])/(P[1][0]-P[0][0]):k>=n-1?(P[n-1][1]-P[n-2][1])/(P[n-1][0]-P[n-2][0]):(P[k+1][1]-P[k-1][1])/(P[k+1][0]-P[k-1][0]);
+  return x=>{if(x<=P[0][0])return P[0][1];if(x>=P[n-1][0])return P[n-1][1];let i=0;while(x>P[i+1][0])i++;const h=P[i+1][0]-P[i][0],t=(x-P[i][0])/h,t2=t*t,t3=t2*t;
+    return(2*t3-3*t2+1)*P[i][1]+(t3-2*t2+t)*h*m(i)+(-2*t3+3*t2)*P[i+1][1]+(t3-t2)*h*m(i+1)}}
+const H1=herm([[-1,.6],[-.5,.15],[0,0],[.5,.15],[1,.55],[2,1.3],[3,1.75],[4,1.93],[6,1.99],[14,2]]);
+const F1=x=>x<-3?2+.6/(x+3):x<-1?-1.5+4.2/(x+3):H1(x);
+const F2=x=>Math.pow(2,x)-1;
+const F3=x=>x>0?x*x:x<0?1/x:-1;
+
+const B=s=>`<bdi dir="ltr">${s}</bdi>`;
+const I=(g,L,v,f0,c1,c2)=>({x:g>0?'+∞':'−∞',a:g*INF,f0,L,k:g>0?'gr':'or',v,c1,c2});
+const T=(t,ex,F,x,y,tx,ty,cv,av,ah,st)=>({part:'tm',t,fn:'f',ex,F,x,y,H:320,tx,ty,cv,av,ah,mk:[],st});
+const F4=x=>1/(1+Math.exp(x));
+const F5=x=>x<0?2*x+.9*x*x:2*x/(x+1);
+const F6=x=>-x/(x+1);
+const F7=x=>x<-1?2+.6/(-1-x):x<1?x/(1-x*x):1+1/((x-1)*(x-1))-1.4/(x-1);
+const cards=[
+{part:'ex',t:'مثال · نمودار اول',fn:'f',F:F1,x:[-7,7],y:[-3,5],H:320,tx:1,ty:1,
+ cv:[[-7,-3,'b'],[-3,7,'a']],av:[-3],ah:[2],mk:[],
+ st:[{x:'−۳<sup>+</sup>',a:-3,s:1,L:INF,k:'pr',v:'+∞'},{x:'−۳<sup>−</sup>',a:-3,s:-1,L:-INF,k:'bl',v:'−∞'},
+     {x:'+∞',a:INF,f0:.3,L:2,k:'gr',v:'۲'},{x:'−∞',a:-INF,f0:-3.6,L:2,k:'or',v:'۲'}]},
+{part:'ex',t:'مثال · نمودار دوم',fn:'f',F:F2,x:[-5,4],y:[-3,8],H:330,tx:1,ty:1,
+ cv:[[-5,4,'']],av:[],ah:[-1],mk:[],
+ st:[{x:'−∞',a:-INF,f0:0,L:-1,k:'or',v:'−۱'},{x:'+∞',a:INF,f0:0,L:INF,k:'gr',v:'+∞'}]},
+{part:'ex',t:'مثال · نمودار سوم',fn:'g',F:F3,x:[-9,5],y:[-4,14],H:360,tx:2,ty:2,
+ cv:[[-9,0,'b'],[0,5,'a']],av:[],ah:[],mk:[[0,-1,1],[0,0,0]],
+ st:[{x:'۰<sup>+</sup>',a:0,s:1,L:0,k:'pr',v:'۰'},{x:'۰<sup>−</sup>',a:0,s:-1,L:-INF,k:'bl',v:'−∞'},
+     {x:'+∞',a:INF,f0:.5,L:INF,k:'gr',v:'+∞'},{x:'−∞',a:-INF,f0:-.5,L:0,k:'or',v:'۰'}]},
+{part:'e2',t:'تمرین ۲ · الف',fn:'f',F:F4,x:[-6,6],y:[-1,2],H:300,tx:2,ty:1,
+ cv:[[-6,6,'']],av:[],ah:[1],mk:[],
+ st:[{x:'−∞',a:-INF,f0:-.5,L:1,k:'or',v:'۱'},{x:'+∞',a:INF,f0:.5,L:0,k:'gr',v:'۰'}]},
+{part:'e2',t:'تمرین ۲ · ب',fn:'g',F:F5,x:[-5,7],y:[-3,5],H:320,tx:1,ty:1,
+ cv:[[-5,7,'']],av:[],ah:[2],mk:[],
+ st:[{x:'−∞',a:-INF,f0:-1.8,L:INF,k:'or',v:'+∞'},{x:'+∞',a:INF,f0:.4,L:2,k:'gr',v:'۲'}]},
+{part:'e2',t:'تمرین ۲ · پ',fn:'h',F:F6,x:[-3,8],y:[-2,4],H:320,tx:1,ty:1,
+ cv:[[-1,8,'a']],av:[-1],ah:[-1],mk:[],
+ st:[{x:'+∞',a:INF,f0:0,L:-1,k:'gr',v:'−۱'},{x:'−۱<sup>+</sup>',a:-1,s:1,L:INF,k:'pr',v:'+∞'}]},
+{part:'e3',t:'تمرین ۳',fn:'f',F:F7,x:[-6.5,6.5],y:[-3,5],H:340,tx:1,ty:1,
+ cv:[[-6.5,-1,'b'],[-1,1,'ab'],[1,6.5,'a']],av:[-1,1],ah:[1],mk:[],
+ st:[{x:'−∞',a:-INF,f0:-3,L:2,k:'or',v:'۲'},
+     {x:'−۱<sup>−</sup>',a:-1,s:-1,L:INF,k:'bl',v:'+∞'},{x:'−۱<sup>+</sup>',a:-1,s:1,L:-INF,k:'pr',v:'−∞'},
+     {x:'۱<sup>−</sup>',a:1,s:-1,L:INF,k:'bl',v:'+∞'},{x:'۱<sup>+</sup>',a:1,s:1,L:INF,k:'pr',v:'+∞'},
+     {x:'+∞',a:INF,f0:3,L:1,k:'gr',v:'۱'}]},
+{part:'e1',t:'تمرین ۱ · الف <span>f(x) = ۱/x</span>',fn:'f',ex:'۱/x',F:x=>1/x,x:[-6,6],y:[-4,4],H:320,tx:2,ty:1,cv:[[-6,0,'b'],[0,6,'a']],av:[],ah:[],mk:[],
+ st:[{x:'−∞',a:-INF,f0:-.5,L:0,k:'or',v:'۰'},{x:'+∞',a:INF,f0:.5,L:0,k:'gr',v:'۰'},
+  {x:'۰<sup>−</sup>',a:0,s:-1,L:-INF,k:'bl',v:'−∞'},{x:'۰<sup>+</sup>',a:0,s:1,L:INF,k:'pr',v:'+∞'},
+  {x:'۰',na:1,a:0,s:1,L:0,k:'bl',v:'ندارد',c1:'حد چپ (−∞) با حد راست (+∞) برابر نیست',c2:'پس حد در ۰ وجود ندارد'}]},
+{part:'e1',t:'تمرین ۱ · ب <span>g: x>۰ → ۱ ، x<۰ → −۱</span>',fn:'g',F:x=>x>0?1:-1,x:[-6,6],y:[-2,2],H:300,tx:2,ty:1,cv:[[-6,0,'b'],[0,6,'a']],av:[],ah:[],mk:[[0,1,0],[0,-1,0]],
+ st:[{x:'−∞',a:-INF,f0:-1,L:-1,k:'or',v:'−۱'},{x:'+∞',a:INF,f0:1,L:1,k:'gr',v:'۱'}]},
+{part:'e5',t:'تمرین ۵ · الف و ب',fn:'f',F:x=>-1+3/(1+Math.exp(x)),x:[-6,6],y:[-2,3],H:320,tx:2,ty:1,cv:[[-6,6,'']],av:[],ah:[2,-1],mk:[],
+ st:[I(1,-1,'−۱',.5,'x بی‌نهایت بزرگ می‌شود و نمودار به خط '+B('y = −۱')+' نزدیک می‌شود','یعنی '+B('y = −۱')+' مجانب افقی سمت راست است'),
+  I(-1,2,'۲',-.5,'x بی‌نهایت کوچک می‌شود و نمودار به خط '+B('y = ۲')+' نزدیک می‌شود','یعنی '+B('y = ۲')+' مجانب افقی سمت چپ است'),
+  {x:'',na:1,lab:'تعداد جواب‌های (ب)',a:0,s:1,L:0,k:'pr',v:'بی‌شمار',c1:'هر نموداری که در راست به ۱− و در چپ به ۲ برسد قبول است',c2:'پس مسئله بی‌شمار جواب دارد'}]}
+];
+
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const S2=s=>`<sup>${s}</sup>`;
+const Z=s=>String(s).replace(/۰/g,'<b class="z">۰</b>');
+const tcards=[
+{part:'e4',text:1,t:'تمرین ۴ · الف',a:'−∞',e:'(۹ + '+fr('۷','x'+S2('۳'))+')',k:'or',v:'۹',
+ s:[[fr('۷','x'+S2('۳'))+' → ۰','وقتی x به منفی بی‌نهایت می‌رود، مخرج هم بی‌نهایت (با اندازه‌ی خیلی بزرگ) می‌شود و عدد ثابت ۷ تقسیم بر آن به صفر نزدیک می‌شود.'],
+    ['۹ + ۰ = ۹','عدد ثابت ۹ تغییری نمی‌کند، پس حد برابر ۹ است.']],
+ tip:'نکته: عدد ثابت تقسیم بر بی‌نهایت برابر صفر است.'},
+{part:'e4',text:1,t:'تمرین ۴ · ب',a:'+∞',e:'(−½x'+S2('۳')+' + ۷x'+S2('۲')+' − ۶)',k:'gr',v:'−∞',
+ s:[['lim x'+S2('۳')+' (−½ + '+fr('۷','x')+' − '+fr('۶','x'+S2('۳'))+')','در چندجمله‌ای، از جمله‌ی با بزرگ‌ترین توان فاکتور می‌گیریم.'],
+    [fr('۷','x')+' → ۰ ، '+fr('۶','x'+S2('۳'))+' → ۰ ⇒ پرانتز → −½','کسرهایی که مخرجشان به بی‌نهایت می‌رود صفر می‌شوند.'],
+    ['(+∞) × (−½) = −∞','توان سوم x به مثبت بی‌نهایت می‌رود و ضریبش منفی است، پس حاصل منفی بی‌نهایت می‌شود.']],
+ tip:'نکته: حد چندجمله‌ای در بی‌نهایت برابر حد جمله‌ی با بزرگ‌ترین توان است.'},
+{part:'e4',text:1,t:'تمرین ۴ · پ',a:'−∞',e:fr('۱','۲x − ۳'),k:'or',v:'۰',
+ s:[['۲x − ۳ → −∞','وقتی x به منفی بی‌نهایت می‌رود، مخرج هم به منفی بی‌نهایت می‌رود.'],
+    [fr('۱','−∞')+' = ۰','عدد ثابت تقسیم بر مقداری با اندازه‌ی بی‌نهایت، صفر می‌شود.']],
+ tip:'نکته: درجه‌ی صورت از درجه‌ی مخرج کمتر است، پس حد صفر می‌شود.'},
+{part:'e4',text:1,t:'تمرین ۴ · ت',a:'+∞',e:fr('۳ + '+fr('۱','x'+S2('۲')),fr('۴','x')+' − ۵'),k:'gr',v:'−'+fr('۳','۵'),
+ s:[[fr('۱','x'+S2('۲'))+' → ۰ ، '+fr('۴','x')+' → ۰','وقتی x به مثبت بی‌نهایت می‌رود، هر کسر با صورت ثابت و مخرجِ بی‌نهایت‌شونده صفر می‌شود.'],
+    [fr('۳ + ۰','۰ − ۵'),'چون حد مخرج (منفی ۵) صفر نیست، می‌توانیم حد صورت و مخرج را جداگانه بگیریم.'],
+    ['= −'+fr('۳','۵'),'حاصل برابر منفی سه‌پنجم است.']],
+ tip:'نکته: اگر حد مخرج صفر نباشد، حد کسر برابر حد صورت تقسیم بر حد مخرج است.'},
+{part:'e4',text:1,t:'تمرین ۴ · ث',a:'+∞',e:fr('۲x − ۱','۳x + ۱'),k:'gr',v:fr('۲','۳'),
+ s:[['lim '+fr('x(۲ − ۱/x)','x(۳ + ۱/x)'),'از بزرگ‌ترین توان x در صورت و مخرج فاکتور می‌گیریم.'],
+    ['= lim '+fr('۲ − ۱/x','۳ + ۱/x'),'x در صورت و مخرج ساده می‌شود.'],
+    ['= '+fr('۲ − ۰','۳ + ۰')+' = '+fr('۲','۳'),'کسر یک بر x وقتی x به بی‌نهایت می‌رود صفر می‌شود.']],
+ tip:'نکته: وقتی درجه‌ی صورت و مخرج برابرند، حد برابر نسبت ضریب‌های بزرگ‌ترین توان‌هاست.'},
+{part:'e4',text:1,t:'تمرین ۴ · ج',a:'−∞',e:fr('۲x'+S2('۲')+' − ۳x + ۱','x'+S2('۲')+' + ۵x − ۳'),k:'or',v:'۲',
+ s:[['lim '+fr('x'+S2('۲')+'(۲ − ۳/x + ۱/x'+S2('۲')+')','x'+S2('۲')+'(۱ + ۵/x − ۳/x'+S2('۲')+')'),'درجه‌ی صورت و مخرج هر دو ۲ است؛ از توان دوم x فاکتور می‌گیریم.'],
+    ['= '+fr('۲ − ۰ + ۰','۱ + ۰ − ۰')+' = ۲','تمام کسرهایی که مخرجشان به بی‌نهایت می‌رود صفر می‌شوند؛ پس حد برابر نسبت ضریب‌های بزرگ‌ترین توان یعنی ۲ بر ۱ است.']],
+ tip:'نکته: درجه‌ها برابر ⇒ حد برابر نسبت ضریب‌های بزرگ‌ترین توان‌هاست.'},
+{part:'e4',text:1,t:'تمرین ۴ · چ',a:'−∞',e:fr('۲x'+S2('۵')+' − ۶x'+S2('۳')+' − x','x'+S2('۲')+' − ۵x + ۱'),k:'or',v:'−∞',
+ s:[['lim '+fr('۲x'+S2('۵'),'x'+S2('۲')),'درجه‌ی صورت (۵) بیشتر از درجه‌ی مخرج (۲) است. فقط جمله‌ی با بزرگ‌ترین توان در صورت و مخرج را نگه می‌داریم.'],
+    ['= lim ۲x'+S2('۳'),'توان‌ها از هم کم می‌شوند: ۵ منهای ۲ می‌شود ۳.'],
+    ['= ۲ × (−∞)'+S2('۳')+' = −∞','x به منفی بی‌نهایت می‌رود و توان ۳ فرد است، پس مکعب آن هم منفی بی‌نهایت می‌شود.']],
+ tip:'نکته: اگر درجه‌ی صورت بیشتر باشد، حد بی‌نهایت می‌شود و علامتش را از جمله‌ی بزرگ‌ترین توان می‌فهمیم.'},
+{part:'e4',text:1,t:'تمرین ۴ · ح',a:'+∞',e:fr('x'+S2('۲')+' + x','۳ − x'),k:'gr',v:'−∞',
+ s:[['lim '+fr('x'+S2('۲'),'−x'),'جمله‌های با بزرگ‌ترین توان را نگه می‌داریم: در صورت توان دوم x و در مخرج منفی x (چون ۳ − x همان منفی x به علاوه ۳ است).'],
+    ['= lim (−x)','توان دوم x تقسیم بر منفی x برابر منفی x است.'],
+    ['= −(+∞) = −∞','x به مثبت بی‌نهایت می‌رود، پس منفی x به منفی بی‌نهایت می‌رود.']],
+ tip:'نکته: درجه‌ی صورت از مخرج بیشتر است، پس حد بی‌نهایت است.'},
+{part:'e4',text:1,t:'تمرین ۴ · خ',a:'−∞',e:fr('−۶x'+S2('۳')+' + ۷x − ۹','۲x'+S2('۳')+' − ۴x'+S2('۲')+' + x'),k:'or',v:'−۳',
+ s:[['lim '+fr('x'+S2('۳')+'(−۶ + ۷/x'+S2('۲')+' − ۹/x'+S2('۳')+')','x'+S2('۳')+'(۲ − ۴/x + ۱/x'+S2('۲')+')'),'درجه‌ی صورت و مخرج هر دو ۳ است؛ از توان سوم x فاکتور می‌گیریم.'],
+    ['= '+fr('−۶ + ۰ − ۰','۲ − ۰ + ۰')+' = −۳','کسرهای دارای x در مخرج صفر می‌شوند؛ پس حد برابر نسبت ضریب‌ها یعنی منفی ۶ بر ۲ است.']],
+ tip:'نکته: درجه‌ها برابر ⇒ حد برابر نسبت ضریب‌های بزرگ‌ترین توان‌هاست.'},
+{part:'e4',text:1,t:'تمرین ۴ · د',a:'+∞',e:fr('۲x + ۱','۴'),k:'gr',v:'+∞',
+ s:[[fr('۲x + ۱','۴')+' = '+fr('۱','۲')+'x + '+fr('۱','۴'),'مخرج عدد ثابت است؛ عبارت یک چندجمله‌ای درجه‌ی اول است.'],
+    ['lim ('+fr('۱','۲')+'x + '+fr('۱','۴')+') = lim '+fr('۱','۲')+'x = +∞','جمله‌ی با بزرگ‌ترین توان همان نصفِ x است و x به مثبت بی‌نهایت می‌رود.']],
+ tip:'نکته: حد چندجمله‌ای در بی‌نهایت برابر حد جمله‌ی با بزرگ‌ترین توان است.'}
+];
+tcards.forEach(c=>c.st=[]);
+function rs(x){x.text?resetT(x):reset(x)}
+function resetT(c){c.tk++;c.n=0;(c.items||[]).forEach(e=>e.classList.remove('show'))}
+function nextT(c){if(c.n>=c.items.length)return;const e=c.items[c.n++],p=e.parentElement;e.classList.add('show');
+  const r=e.getBoundingClientRect(),b=p.getBoundingClientRect();if(r.bottom>b.bottom)p.scrollBy({top:r.bottom-b.bottom+10,behavior:'smooth'})}
+async function playT(c){resetT(c);const tk=c.tk;for(let i=0;i<c.items.length;i++){if(tk!==c.tk)return;nextT(c);await new Promise(r=>setTimeout(r,2600))}}
+function buildT(){tcards.forEach(c=>{const el=document.createElement('section');el.className='card tcard';
+  el.innerHTML=`<div class="top"><h2>${c.t}</h2><div class="tb"><button class="play nxt">گام بعدی ▸</button><button class="play go">نمایش ▶</button></div></div><div class="tbody"><div class="q ${c.k}"><span class="lm"><b>lim</b><small>x→${c.a}</small></span><span class="qe">${Z(c.e)}</span></div>`+
+   c.s.map(x=>`<div class="stp ${c.k}"><div class="m">${Z(x[0])}</div><div class="why">${x[1]}</div></div>`).join('')+
+   `<div class="stp ans ${c.k}"><div class="why">${c.tip}</div><div class="av">= ${Z(c.v)}</div></div></div>`;
+  app.appendChild(el);el._c=c;c.el=el;c.n=0;c.tk=0;c.items=[...el.querySelectorAll('.stp')];
+  el.querySelector('.go').onclick=()=>playT(c);el.querySelector('.nxt').onclick=()=>nextT(c)})}
+
+const app=document.getElementById('app');
+const arr=(a,b,c,d)=>{const t=Math.atan2(d-b,c-a),p=r=>`${(c-13*Math.cos(t+r)).toFixed(1)},${(d-13*Math.sin(t+r)).toFixed(1)}`;
+  return `<line x1="${a}" y1="${b}" x2="${(c-9*Math.cos(t)).toFixed(1)}" y2="${(d-9*Math.sin(t)).toFixed(1)}"/><polygon points="${c},${d} ${p(.42)} ${p(-.42)}"/>`};
+
+function endG(c,st){
+  const{X,Y,W,H}=c,col=`var(--${st.k})`,yb=Y(0)+16,lab=st.x.replace('<sup>+</sup>','⁺').replace('<sup>−</sup>','⁻'),tx=x=>`<text x="${x}" y="${yb+19}" text-anchor="middle" style="stroke:none;font-size:${c.nw?17:13}px;font-weight:600">x→${lab}</text>`;let g='',p='';
+  if(isFinite(st.a)){const ax=X(st.a);p+=arr(ax+st.s*78,yb,ax+st.s*26,yb)+tx(ax+st.s*52);
+    if(isFinite(st.L))g+=`<circle class="ring" cx="${ax}" cy="${Y(st.L)}" r="9" fill="none" stroke-width="3.5"/>`;
+    else g+=st.L>0?arr(ax+st.s*18,74,ax+st.s*18,18):arr(ax+st.s*18,H-74,ax+st.s*18,H-18);
+  }else{const e=st.a>0?c.x[1]:c.x[0];p+=arr(X(.4*e),yb,X(.84*e),yb)+tx(X(.62*e));
+    if(isFinite(st.L))g+=`<line x1="0" x2="${W}" y1="${Y(st.L)}" y2="${Y(st.L)}" fill="none" stroke-width="3" stroke-dasharray="9 7"/>`;
+    else g+=st.L>0?arr(X(.93*e),74,X(.93*e),18):arr(X(.93*e),H-74,X(.93*e),H-18);}
+  const yv=isFinite(st.L)?`<circle cx="${X(0)}" cy="${Y(st.L)}" r="6.5" style="stroke:none"/><text x="${X(0)+12}" y="${Y(st.L)-9}" style="stroke:none;font-size:${c.nw?20:16}px;font-weight:800">${st.v}</text>`:`<text x="${X(0)+12}" y="${st.L>0?32:H-24}" style="stroke:none;font-size:${c.nw?20:16}px;font-weight:800">${st.v}</text>`;
+  const sty=`style="stroke:${col};fill:${col};stroke-width:4;stroke-linecap:round"`;
+  return `<g class="end pre" ${sty}>${p}</g><g class="end" ${sty}>${g}${yv}</g>`;
+}
+
+function curve(c,a,b,d){
+  let p='';const N=260;
+  for(let i=0;i<=N;i++){let t=i/N;if(d==='ab')t=.5-.5*Math.cos(Math.PI*t);else if(d==='a')t=Math.pow(t,3);else if(d==='b')t=1-Math.pow(1-t,3);
+    let x=a+(b-a)*t;if(d.includes('a')&&i===0)x=a+.002;if(d.includes('b')&&i===N)x=b-.002;
+    const px=Math.max(-9e3,Math.min(9e3,c.X(x))),py=Math.max(-9e3,Math.min(9e3,c.Y(c.F(x))));
+    p+=(i?'L':'M')+px.toFixed(1)+','+py.toFixed(1);}
+  return `<path class="cv" d="${p}"/>`;
+}
+
+function buildAll(){app.innerHTML='';cards.forEach((c,i)=>{
+  const nw=innerWidth<700&&innerHeight>innerWidth;c.H0=c.H0||c.H;const m=nw?[34,22,26,30]:[40,24,40,40],W=nw?380:560,sc=nw?(innerWidth-20)/(W+m[0]+m[2]):1,H=nw?Math.round(Math.min(c.H0*1.9,Math.max(c.H0*1.15,(innerHeight-235)/sc-m[1]-m[3]))):(innerHeight<520?Math.round(c.H0*.95):c.H0),[x0,x1]=c.x,[y0,y1]=c.y;c.H=H;c.nw=nw;
+  c.W=W;c.X=x=>(x-x0)*W/(x1-x0);c.Y=y=>H-(y-y0)*H/(y1-y0);
+  let s=`<svg class="plot" viewBox="${-m[0]} ${-m[1]} ${W+m[0]+m[2]} ${H+m[1]+m[3]}" role="img" aria-label="نمودار"><defs><clipPath id="cl${i}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+  for(let v=Math.ceil(x0/c.tx)*c.tx;v<=x1;v+=c.tx){s+=`<line class="gl" x1="${c.X(v)}" x2="${c.X(v)}" y1="0" y2="${H}"/>`;if(v)s+=`<text class="tk" x="${c.X(v)}" y="${H+18}" text-anchor="middle">${fa(v)}</text>`}
+  for(let v=Math.ceil(y0/c.ty)*c.ty;v<=y1;v+=c.ty){s+=`<line class="gl" x1="0" x2="${W}" y1="${c.Y(v)}" y2="${c.Y(v)}"/>`;if(v)s+=`<text class="tk" x="-8" y="${c.Y(v)+4}" text-anchor="end">${fa(v)}</text>`}
+  c.av.forEach(v=>s+=`<line class="as" x1="${c.X(v)}" x2="${c.X(v)}" y1="0" y2="${H}"/>`);
+  c.ah.forEach(v=>s+=`<line class="as" x1="0" x2="${W}" y1="${c.Y(v)}" y2="${c.Y(v)}"/>`);
+  s+=`<line class="ax" x1="0" x2="${W}" y1="${c.Y(0)}" y2="${c.Y(0)}"/><line class="ax" x1="${c.X(0)}" x2="${c.X(0)}" y1="${H}" y2="0"/>`;
+  s+=`<polygon class="axh" points="${W+8},${c.Y(0)} ${W-4},${c.Y(0)-5} ${W-4},${c.Y(0)+5}"/><polygon class="axh" points="${c.X(0)},-8 ${c.X(0)-5},4 ${c.X(0)+5},4"/>`;
+  s+=`<text class="ax2" x="${W+14}" y="${c.Y(0)+4}">x</text><text class="ax2" x="${c.X(0)+10}" y="-6">y</text>`;
+  s+=`<g clip-path="url(#cl${i})">`+c.cv.map(q=>curve(c,q[0],q[1],q[2])).join('')+`<path class="trail" d=""/><line class="guide" x1="0" y1="0" x2="0" y2="0"/><circle class="ymk" r="6.5" cx="${c.X(0)}" cy="0"/><circle class="dot" r="7.5" cx="0" cy="0"/></g>`;
+  c.mk.forEach(m=>s+=`<circle class="mk${m[2]?'':' open'}" cx="${c.X(m[0])}" cy="${c.Y(m[1])}" r="5"/>`);
+  s+=c.st.map(st=>endG(c,st)).join('')+'</svg>';
+  const rows=c.st.map((st,j)=>`<button class="row ${st.k}" data-j="${j}">${st.lab?`<span class="eq">${st.lab}</span>`:`<span class="lim"><b>lim</b><small>x→${st.x}</small></span><span class="eq">${c.ex||c.fn+'(x)'} =</span>`}<span class="val">${Z(st.v)}</span></button>`).join('');
+  app.insertAdjacentHTML('beforeend',`<section class="card"><div class="top"><h2>${c.t}</h2><button class="play">نمایش ▶</button></div>${s}<div class="cap"><span class="c1"></span><b class="c2"></b></div><div class="rows">${rows}</div></section>`);
+  const el=app.lastElementChild;c.el=el;el._c=c;c.tk=0;
+  c.trail=el.querySelector('.trail');c.dot=el.querySelector('.dot');
+  c.ends=[...el.querySelectorAll('.end:not(.pre)')];c.pre=[...el.querySelectorAll('.end.pre')];c.guide=el.querySelector('.guide');c.ymk=el.querySelector('.ymk');c.c1=el.querySelector('.c1');c.c2=el.querySelector('.c2');c.rows=[...el.querySelectorAll('.row')];
+  const pb=el.querySelector('.play');pb.onclick=()=>{pb.textContent='نمایش دوباره ▶';play(c)};
+  c.rows.forEach((r,j)=>r.onclick=()=>play(c,j));
+});buildT();}
+buildAll();
+
+const D=matchMedia('(prefers-reduced-motion:reduce)').matches?500:2400;
+const al=st=>st.x.replace(/<sup>.*?<\/sup>/,'');
+const capX=st=>isFinite(st.a)?`x از سمت ${st.s>0?'راست':'چپ'} به <bdi dir="ltr">${al(st)}</bdi> نزدیک می‌شود`:st.a>0?'x بی‌نهایت بزرگ می‌شود (به راست می‌رود)':'x بی‌نهایت کوچک می‌شود (به چپ می‌رود)';
+const capY=st=>isFinite(st.L)?`پس y به عدد <bdi dir="ltr">${st.v}</bdi> نزدیک می‌شود`:st.L>0?'پس y بی‌نهایت بزرگ می‌شود (بالا می‌رود)':'پس y بی‌نهایت کوچک می‌شود (پایین می‌رود)';
+function reset(c){c.tk++;c.ends.forEach(e=>e.classList.remove('show'));c.pre.forEach(e=>e.classList.remove('show'));c.guide.style.opacity=0;c.ymk.style.opacity=0;c.c1.innerHTML='';c.c2.innerHTML='';c.rows.forEach(r=>r.classList.remove('on','done'));c.trail.setAttribute('d','');c.dot.style.opacity=0}
+async function play(c,only){if(c.text)return playT(c);reset(c);const tk=c.tk,list=only==null?c.st.map((_,i)=>i):[only];
+  for(const i of list){if(tk!==c.tk)return;await run(c,i,tk)}}
+function run(c,i,tk){return new Promise(res=>{
+  const st=c.st[i],row=c.rows[i],col=`var(--${st.k})`,pts=[];
+  if(st.na){row.classList.add('on');c.c1.innerHTML=st.c1;c.c2.innerHTML='';c.dot.style.opacity=0;setTimeout(()=>{if(tk!==c.tk)return res();c.c2.innerHTML=st.c2;row.classList.remove('on');row.classList.add('done');setTimeout(res,900)},1500);return}
+  row.classList.add('on');{const rc=row.parentElement,a=row.getBoundingClientRect(),b=rc.getBoundingClientRect();rc.scrollBy({top:(a.top<b.top||a.bottom>b.bottom)?a.top-b.top-6:0,left:(a.left<b.left||a.right>b.right)?a.left-b.left-6:0,behavior:'smooth'})}c.dot.style.fill=col;c.trail.style.stroke=col;c.trail.setAttribute('d','');
+  c.pre[i].classList.add('show');c.c1.innerHTML=st.c1||capX(st);c.c2.innerHTML='';c.guide.style.stroke=col;c.ymk.style.fill=col;
+  setTimeout(()=>{if(tk!==c.tk)return res();const t0=performance.now();
+  const f=now=>{if(tk!==c.tk)return res();
+    const t=Math.min(1,(now-t0)/D),e=sg(t);let x;
+    if(isFinite(st.a))x=st.a+st.s*1.6*Math.pow(.006/1.6,e);
+    else x=st.f0+((st.a>0?c.x[1]:c.x[0])-st.f0)*e;
+    const px=c.X(x),py=c.Y(c.F(x)),ok=py>-6&&py<c.H+6&&px>-6&&px<c.W+6;
+    if(ok){pts.push(px.toFixed(1)+','+py.toFixed(1));c.trail.setAttribute('d','M'+pts.join('L'));c.dot.setAttribute('cx',px);c.dot.setAttribute('cy',py)}
+    c.dot.style.opacity=ok?1:0;const my=Math.max(7,Math.min(c.H-7,py));c.ymk.setAttribute('cy',my);c.ymk.style.opacity=1;c.guide.style.opacity=ok?.7:0;if(ok){c.guide.setAttribute('x1',c.X(0));c.guide.setAttribute('x2',px);c.guide.setAttribute('y1',py);c.guide.setAttribute('y2',py)}
+    if(t<1)requestAnimationFrame(f);
+    else{c.dot.style.opacity=0;c.guide.style.opacity=0;c.ymk.style.opacity=0;c.ends[i].classList.add('show');c.c2.innerHTML=st.c2||capY(st);row.classList.remove('on');row.classList.add('done');setTimeout(res,1000)}};
+  requestAnimationFrame(f)},1100)})}
+
+
+
+function fitH(){document.documentElement.style.setProperty('--vh',Math.min(window.innerHeight,document.documentElement.clientHeight||window.innerHeight)+'px')}
+fitH();addEventListener('resize',fitH);addEventListener('orientationchange',()=>setTimeout(fitH,250));setTimeout(fitH,500);
+document.addEventListener('dblclick',()=>{if(document.body.classList.contains('rec'))document.body.classList.remove('rec')});
+let cs=[...document.querySelectorAll('.card')],list=[],cur=0,curPart='';const body=document.body;
+function show(n){cur=(n+list.length)%list.length;cards.concat(tcards).forEach(rs);cs.forEach(e=>e.classList.toggle('cur',e===list[cur]));document.getElementById('pg').textContent=fa(cur+1)+' از '+fa(list.length)}
+function openPart(p){curPart=p;list=cs.filter(e=>e._c.part===p);body.classList.remove('home');show(0);try{history.pushState({p:p},'')}catch(e){}}
+function home(){cards.concat(tcards).forEach(rs);cs.forEach(e=>e.classList.remove('cur'));body.classList.add('home');body.classList.remove('rec')}
+function back(){if(history.state&&history.state.p)history.back();else home()}
+addEventListener('popstate',()=>{if(!body.classList.contains('home'))home()});
+const rec=()=>body.classList.toggle('rec');
+const fsc=()=>document.fullscreenElement?document.exitFullscreen():(document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen());
+document.querySelectorAll('.big').forEach(b=>b.onclick=()=>openPart(b.dataset.p));
+document.getElementById('hm').onclick=back;
+document.getElementById('pv').onclick=()=>show(cur-1);
+document.getElementById('nx').onclick=()=>show(cur+1);
+document.getElementById('rc').onclick=rec;
+document.getElementById('fs').onclick=fsc;
+document.addEventListener('keydown',e=>{const k=e.key;if(body.classList.contains('home'))return;const c=list[cur]._c;
+  if(k===' '||k==='Enter'){e.preventDefault();play(c)}
+  else if(k==='ArrowLeft'||k==='PageDown')show(cur+1);
+  else if(k==='ArrowRight'||k==='PageUp')show(cur-1);
+  else if(k==='h'||k==='H')rec();
+  else if(k==='m'||k==='M'||k==='Escape')back();
+  else if(k==='f'||k==='F')fsc();
+  else if(/^[1-6]$/.test(k)&&c.st[k-1])play(c,k-1)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.blur();
+  if(body.classList.contains('rec')&&!body.classList.contains('home')&&e.target.closest('.plot'))play(list[cur]._c)});
+const modeNow=()=>innerWidth<700&&innerHeight>innerWidth?'p':innerHeight<520?'l':'w';let mode0=modeNow(),rt;
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const m=modeNow();if(m===mode0)return;mode0=m;const wasHome=body.classList.contains('home'),idx=cur;cards.concat(tcards).forEach(rs);buildAll();cs=[...document.querySelectorAll('.card')];if(!wasHome){list=cs.filter(e=>e._c.part===curPart);show(Math.min(idx,list.length-1))}},250)});
+body.classList.add('home');
+</script>
+</body>
+</html>
